@@ -100,7 +100,7 @@ pub(crate) fn set_import_function(heap: &mut Heap, f: Value) -> Result<(), HeapE
 }
 
 /// The async host function `import()` calls, or undefined.
-fn import_function(heap: &Heap) -> Value {
+pub(crate) fn import_function(heap: &Heap) -> Value {
     match realm::intrinsic(heap, Intrinsic::Modules).as_object() {
         Some(m) => heap.object_slot(m, modules_slot::IMPORT),
         None => Value::UNDEFINED,
