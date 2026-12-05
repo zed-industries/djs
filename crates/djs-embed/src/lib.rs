@@ -238,7 +238,7 @@
 //! - **Features.** The only one is `unicode` (default): `\p{..}` in regular expressions and
 //!   `String.prototype.normalize`, about 60 KB of native code;
 //!   `default-features = false` leaves it out. djs-embed picks djs-core's features itself
-//!   (every builtin and snapshots, nothing a host does not use: no compile cache).
+//!   (every builtin, nothing a host does not use: no snapshots or compile cache).
 //! - **Runtime crates.** `cargo tree -e normal` gives djs-embed, djs-core, djs-prelude
 //!   and djs-libm (djs's copy of libm's math functions): no third-party crate.
 //! - **Git checkouts.** The crates read files elsewhere in the repository at build time
@@ -266,7 +266,7 @@ mod tests;
 pub use data::Data;
 pub use error::{Error, ErrorKind, Exception, Throw};
 pub use image::{Builder, HostFn, Image, Source, SourceKind};
-pub use instance::{CallId, HostCall, Instance, Limits, Resumed, Step};
+pub use instance::{CallId, HostCall, Instance, Limits, Step};
 pub use module::{Loader, ModuleMap, ModuleSource, SyntheticModule};
 pub use value::{Value, ValueRef};
 

@@ -321,13 +321,6 @@ impl Vm {
         Ok(())
     }
 
-    /// The async host function `import()` calls ([`Vm::set_dynamic_import`]), or
-    /// undefined: what a host names in a snapshot of its run, as the module registry
-    /// holds it.
-    pub fn dynamic_import_function(&self) -> Value {
-        module::import_function(&self.heap)
-    }
-
     /// The specifier and referrer of pending host call `call_id` if it is an `import()`
     /// ([`Vm::set_dynamic_import`]).
     pub fn import_request(&self, call_id: u32) -> Option<(String, String)> {

@@ -620,14 +620,7 @@ impl Loader<'_> {
                 params.split(',').collect()
             };
             let opts = crate::compiler::CompileOptions::from_bits(&name, &ps, bits);
-            // A module's body compiles with its module metadata, which the loaded run's
-            // module records already hold.
-            let root = if opts.goal == crate::compiler::Goal::Module {
-                crate::compiler::compile_module(self.vm.heap_mut(), src, &opts).map(|(t, _)| t)
-            } else {
-                crate::compiler::compile(self.vm.heap_mut(), src, &opts)
-            }
-            .map_err(|e| {
+            let root = crate::compiler::compile(self.vm.heap_mut(), src, &opts).map_err(|e| {
                 refusal(format!(
                     "script {i} ({name}) does not compile: {}",
                     e.message
