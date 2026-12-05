@@ -17,6 +17,9 @@ default = ["unicode"]
 # djs-core's Unicode tables (`\p{..}` in regular expressions, `String.prototype.normalize`):
 # about 60 KB of native code.
 unicode = ["djs-core/unicode", "djs-prelude/unicode"]
+# Snapshots of waiting calls (`Instance::snapshot`, `Image::resume`): djs-core's logical
+# snapshots, code only.
+snapshot = ["djs-core/snapshot"]
 
 [dependencies]
 # `embed`: the additions for Rust hosts (D3180).

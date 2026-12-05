@@ -435,6 +435,16 @@ impl Image {
         Instance::new(self.clone(), limits)
     }
 
+    /// A new instance that continues the call [`Instance::snapshot`] wrote, from an
+    /// instance of an image built from the same setup, possibly in another process or by
+    /// a later build. The call waits on the open host calls [`crate::Resumed::calls`] lists:
+    /// start each again (or answer it at once), then [`Instance::step`] as usual. Fails
+    /// with [`Error::Snapshot`] when the snapshot does not load.
+    #[cfg(feature = "snapshot")]
+    pub fn resume(&self, limits: Limits, snapshot: &[u8]) -> Result<crate::Resumed, Error> {
+        Instance::resume(self.clone(), limits, snapshot)
+    }
+
     /// The image's size in `bytes`: what each instance copies.
     pub fn size(&self) -> usize {
         self.0.bytes.len()

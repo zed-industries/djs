@@ -48,7 +48,7 @@ impl Default for Limits {
 
 /// A pending host call's id: unique among the instance's open calls.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct CallId(u32);
+pub struct CallId(pub(crate) u32);
 
 impl CallId {
     pub fn get(self) -> u32 {
@@ -74,26 +74,26 @@ pub enum Step {
 }
 
 /// The current call.
-struct Call {
+pub(crate) struct Call {
     /// When the call's deadline passes (read the clock only for calls that have one)
-    deadline: Option<Instant>,
-    fuel_used: u64,
+    pub(crate) deadline: Option<Instant>,
+    pub(crate) fuel_used: u64,
     /// The entry's return value once it returned: the promise it settles with, or the
     /// result itself
-    entry: Option<Handle>,
+    pub(crate) entry: Option<Handle>,
     /// The settled value
-    result: Option<Handle>,
+    pub(crate) result: Option<Handle>,
     /// Over (settled or failed): nothing more runs
-    over: bool,
+    pub(crate) over: bool,
 }
 
 /// A VM in an image's state: runs one call at a time. `Send` (move it to another thread
 /// between calls or steps), not `Sync`.
 pub struct Instance {
     pub(crate) vm: Vm,
-    image: Image,
+    pub(crate) image: Image,
     limits: Limits,
-    call: Option<Call>,
+    pub(crate) call: Option<Call>,
     poisoned: bool,
 }
 

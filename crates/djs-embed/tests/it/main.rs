@@ -8,6 +8,8 @@ mod example;
 mod failures;
 mod image;
 mod modules;
+#[cfg(feature = "snapshot")]
+mod snapshots;
 
 use djs_embed::{Data, Error, Image, Instance, Limits, Source};
 

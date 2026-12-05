@@ -235,10 +235,13 @@
 //! opt-level = 1
 //! ```
 //!
-//! - **Features.** The only one is `unicode` (default): `\p{..}` in regular expressions and
+//! - **Features.** `unicode` (default): `\p{..}` in regular expressions and
 //!   `String.prototype.normalize`, about 60 KB of native code;
-//!   `default-features = false` leaves it out. djs-embed picks djs-core's features itself
-//!   (every builtin, nothing a host does not use: no snapshots or compile cache).
+//!   `default-features = false` leaves it out. `snapshot`: `Instance::snapshot` and
+//!   `Image::resume`, a call waiting on async host calls written out as djs-core's logical
+//!   snapshot and continued in a new instance, in another process or with a later build.
+//!   djs-embed picks djs-core's other features itself (every builtin, nothing a host does
+//!   not use: no compile cache).
 //! - **Runtime crates.** `cargo tree -e normal` gives djs-embed, djs-core, djs-prelude
 //!   and djs-libm (djs's copy of libm's math functions): no third-party crate.
 //! - **Git checkouts.** The crates read files elsewhere in the repository at build time
@@ -258,6 +261,8 @@ mod error;
 mod image;
 mod instance;
 mod module;
+#[cfg(feature = "snapshot")]
+mod snapshot;
 mod value;
 
 #[cfg(test)]
@@ -268,6 +273,8 @@ pub use error::{Error, ErrorKind, Exception, Throw};
 pub use image::{Builder, HostFn, Image, Source, SourceKind};
 pub use instance::{CallId, HostCall, Instance, Limits, Step};
 pub use module::{Loader, ModuleMap, ModuleSource, SyntheticModule};
+#[cfg(feature = "snapshot")]
+pub use snapshot::Resumed;
 pub use value::{Value, ValueRef};
 
 const _: () = {

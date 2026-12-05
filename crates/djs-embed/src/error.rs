@@ -34,6 +34,12 @@ pub enum Error {
     /// The host used the API wrongly: no such function, an unknown or answered host call, a
     /// second call while one is in progress, a host call during setup
     Usage(String),
+    /// A snapshot was not made (the call is not waiting only on async host calls, or
+    /// holds what a snapshot cannot: a `WeakRef`, a written builtin), or was not loaded (a
+    /// later build compiles a waiting function differently, or the image lacks a host
+    /// function it names): the reasons
+    #[cfg(feature = "snapshot")]
+    Snapshot(String),
     /// djs panicked (a bug in djs). The instance is poisoned; the image and every other
     /// instance are unaffected.
     Panicked(String),
@@ -64,6 +70,8 @@ impl fmt::Display for Error {
             Error::NeverSettles => f.write_str("the call's promise never settles"),
             Error::Data(m) => write!(f, "not plain data: {m}"),
             Error::Usage(m) => write!(f, "API misuse: {m}"),
+            #[cfg(feature = "snapshot")]
+            Error::Snapshot(m) => write!(f, "snapshot refused: {m}"),
             Error::Panicked(m) => write!(f, "djs panicked: {m}"),
             Error::Poisoned => f.write_str("the instance is poisoned by an earlier panic"),
         }
