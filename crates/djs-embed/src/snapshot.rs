@@ -31,7 +31,7 @@ const IMPORT: &str = "djs-embed.import";
 
 impl Instance {
     /// The current call as a snapshot, while it waits on async host calls only: after
-    /// [`Step::Wait`], before any of them is answered. `data` is the host's own state of
+    /// [`crate::Step::Wait`], before any of them is answered. `data` is the host's own state of
     /// the call, such as which open call does which work, which [`Image::resume`] gives
     /// back. The call goes on here as before. Fails with [`Error::Snapshot`] when the call
     /// is not waiting, or holds what a snapshot cannot: a `WeakRef`, a written builtin.
