@@ -8,6 +8,7 @@ mod example;
 mod failures;
 mod image;
 mod modules;
+mod snapshots;
 
 use djs_embed::{Data, Error, Image, Instance, Limits, Source};
 

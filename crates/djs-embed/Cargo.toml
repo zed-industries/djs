@@ -20,5 +20,6 @@ unicode = ["djs-core/unicode", "djs-prelude/unicode"]
 
 [dependencies]
 # `embed`: the additions for Rust hosts (D3180).
-djs-core = { path = "../djs-core", default-features = false, features = ["embed"] }
+# `snapshot`: a waiting call as a snapshot (`Instance::snapshot`, `Image::resume`).
+djs-core = { path = "../djs-core", default-features = false, features = ["embed", "snapshot"] }
 djs-prelude = { path = "../djs-prelude", default-features = false, features = ["raw", "embed"] }

@@ -10,7 +10,7 @@ use djs_core::vm::{ExecOptions, IMPORT_FN_ID, Status, Vm, VmOptions};
 use crate::instance::{answer_imports, exception, guard_vm};
 use crate::module::{Adapter, Export, SharedLoader};
 use crate::value::{to_raw, wire_error};
-use crate::{Data, Error, Instance, Limits, Loader, ModuleSource, SyntheticModule, Value};
+use crate::{Data, Error, Instance, Limits, Loader, ModuleSource, Resumed, SyntheticModule, Value};
 
 /// JavaScript source with its name (for stack traces and syntax errors).
 #[derive(Clone, Debug)]
@@ -433,6 +433,15 @@ impl Image {
     /// A new VM in the image's state. Copies the image (no compile, no setup run).
     pub fn instantiate(&self, limits: Limits) -> Result<Instance, Error> {
         Instance::new(self.clone(), limits)
+    }
+
+    /// A new instance that continues the call [`Instance::snapshot`] wrote, from an
+    /// instance of an image built from the same setup, possibly in another process or by
+    /// a later build. The call waits on the open host calls [`Resumed::calls`] lists:
+    /// start each again (or answer it at once), then [`Instance::step`] as usual. Fails
+    /// with [`Error::Snapshot`] when the snapshot does not load.
+    pub fn resume(&self, limits: Limits, snapshot: &[u8]) -> Result<Resumed, Error> {
+        Instance::resume(self.clone(), limits, snapshot)
     }
 
     /// The image's size in `bytes`: what each instance copies.
